@@ -27,6 +27,9 @@
   .prose pre code {
     @apply overflow-x-auto !important 
   }
+  .prose code {
+    @apply dark:text-[var(--tw-prose-invert-code)] !important;
+  }
   .prose .footer-nav a {
     @apply no-underline !important
   }
