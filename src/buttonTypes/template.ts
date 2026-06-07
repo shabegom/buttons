@@ -7,6 +7,7 @@ import {
   prependContent,
   addContentAtLine,
   addContentAtCursor,
+  executeTemplater,
 } from "../handlers";
 
 interface TemplateSearchResult {
@@ -158,17 +159,20 @@ export const template = async (
       await prependContent(app, file, position.lineStart, isTemplater);
     }
     // append template below the button
-    if (args.type.includes("append")) {
+    else if (args.type.includes("append")) {
       await appendContent(app, file, position.lineEnd, isTemplater);
     }
-    if (args.type.includes("note")) {
+    else if (args.type.includes("note")) {
       createNote(app, args.type, args.folder, args.prompt, file, isTemplater);
     }
-    if (args.type.includes("line")) {
+    else if (args.type.includes("line")) {
       await addContentAtLine(app, file, args.type, isTemplater, position);
     }
-    if (args.type.includes("cursor")) {
+    else if (args.type.includes("cursor")) {
       await addContentAtCursor(app, file, isTemplater);
+    }
+    else if (isTemplater) {
+      await executeTemplater(app, file);
     }
   } catch (error) {
     console.error('Error executing template action:', error);

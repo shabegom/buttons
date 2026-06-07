@@ -4,4 +4,5 @@ export { prependContent } from "./prependContent";
 export { appendContent } from "./appendContent";
 export { addContentAtLine } from "./addContentAtLine";
 export { addContentAtCursor } from "./addContentAtCursor";
-export { createNote } from "./createNote"; 
+export { createNote } from "./createNote";
+export { executeTemplater } from "./executeTemplater";
